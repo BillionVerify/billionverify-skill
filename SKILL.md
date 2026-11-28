@@ -12,7 +12,7 @@ Call the [BillionVerify](https://billionverify.com/) API to verify email address
 ## Setup
 
 API key must be set in environment variable `BILLIONVERIFY_API_KEY`.
-Get your API key at: https://billionverify.com/auth/sign-in?next=/home/api-keys
+Get your API key at: https://billionverify.com/auth/sign-in?next=/settings/api-keys
 
 Before the first call, check the key is available:
 
@@ -80,13 +80,20 @@ curl -X POST "https://api.billionverify.com/v1/verify/file" \
 Returns `task_id` for tracking the async job.
 
 ### Get File Job Status
-Supports long-polling with `timeout` parameter (0-300 seconds):
+Supports long-polling with the `timeout` parameter (0-90 seconds): the call returns as soon as the job is `completed`, `completed_with_warning`, `failed`, `cancelled` or `paused`, with the same full object (`file_name`, counts, `download_url`) as without `timeout`:
 ```bash
 curl -X GET "https://api.billionverify.com/v1/verify/file/{task_id}?timeout=30" \
   -H "BV-API-KEY: $BILLIONVERIFY_API_KEY"
 ```
 
-Status values: `pending`, `processing`, `completed`, `failed`.
+Status values: `preparing`, `pending`, `running`, `processing`, `merging`, `paused`, `completed`, `completed_with_warning`, `failed`, `cancelled`.
+
+### List File Jobs
+Newest first. Optional `status` filter and `limit` (1-100, default 20); while `has_more` is true, pass `next_cursor` as `cursor` for the next page. Each item has `task_id`, `status`, `file_name`, `progress`, counts, `started_at`, `completed_at` and `download_url`:
+```bash
+curl -X GET "https://api.billionverify.com/v1/verify/file?limit=20&status=completed" \
+  -H "BV-API-KEY: $BILLIONVERIFY_API_KEY"
+```
 
 ### Download Verification Results
 Without filters returns redirect to full result file. With filters returns CSV of matching emails (filters combined with OR logic):
@@ -132,6 +139,8 @@ curl -X POST "https://api.billionverify.com/v1/webhooks" \
     "events": ["file.completed", "file.failed"]
   }'
 ```
+
+Events: `file.completed`, `file.failed`, `domain_search.completed` (a domain search ended) and `domain_search.batch_completed` (a batch domain search ended). The two domain search events are sent for `completed`, `completed_with_warning` and `failed`; `data.status` tells them apart.
 
 The `secret` is only returned on creation — store it securely.
 

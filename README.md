@@ -34,7 +34,7 @@ npx skills add BillionVerify/billionverify-skill -a cursor -a claude-code
 
 Before using this skill, you need to:
 
-1. Get your BillionVerify API key from [https://billionverify.com/auth/sign-in?next=/home/api-keys](https://billionverify.com/auth/sign-in?next=/home/api-keys)
+1. Get your BillionVerify API key from [https://billionverify.com/auth/sign-in?next=/settings/api-keys](https://billionverify.com/auth/sign-in?next=/settings/api-keys)
 2. Set it as an environment variable:
 
 ```bash
@@ -115,7 +115,7 @@ For detailed API documentation, visit [https://billionverify.com/docs](https://b
 
 ## Requirements
 
-- BillionVerify API key (get one at [https://billionverify.com/auth/sign-in?next=/home/api-keys](https://billionverify.com/auth/sign-in?next=/home/api-keys))
+- BillionVerify API key (get one at [https://billionverify.com/auth/sign-in?next=/settings/api-keys](https://billionverify.com/auth/sign-in?next=/settings/api-keys))
 - Environment variable `BILLIONVERIFY_API_KEY` must be set
 
 ## Related Links

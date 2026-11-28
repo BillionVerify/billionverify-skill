@@ -17,7 +17,7 @@ What the skill covers: single verification, batch verification (up to 50), CSV /
 
 ## 1. Get an API key
 
-1. Sign in at https://billionverify.com/auth/sign-in?next=/home/api-keys .
+1. Sign in at https://billionverify.com/auth/sign-in?next=/settings/api-keys .
 2. Create an API key and copy it (it looks like `sk_...`).
 3. Check that it works:
 
