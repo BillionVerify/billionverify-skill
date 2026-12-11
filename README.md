@@ -2,6 +2,8 @@
 
 An Agent Skill for verifying email addresses using the [BillionVerify API](https://billionverify.com/).
 
+Need to check a list without writing code? The free [BillionVerify Email Checker](https://billionverify.com/email-checker) checks lists of up to 1,000 addresses: it tests format, domain mail records, disposable domains and role names. No sign-up or credit card needed.
+
 ## Overview
 
 This skill enables AI agents to verify email addresses — single verification, batch verification, bulk file processing, credit management, and webhook configuration — through the BillionVerify API.
@@ -120,6 +122,7 @@ For detailed API documentation, visit [https://billionverify.com/docs](https://b
 
 ## Related Links
 
+- [BillionVerify Email Checker](https://billionverify.com/email-checker): free email checker to check if an email address is valid
 - [BillionVerify Website](https://billionverify.com/)
 - [BillionVerify API Documentation](https://billionverify.com/docs)
 - [BillionVerify Node SDK](https://www.npmjs.com/package/billionverify-sdk)
